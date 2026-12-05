@@ -1,0 +1,13 @@
+# VERSIÓN DE PRUEBA (plan gratuito): sin disco. Los datos se borran al reiniciar o volver a publicar.
+services:
+  - type: web
+    name: rutasica-prueba
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: DB_PATH, value: /data/rutasica.db }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: ADMIN_EMAIL, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }
